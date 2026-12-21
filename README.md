@@ -26,3 +26,15 @@
 ## 디자인
 
 사용자가 제공한 [Pinterest 레퍼런스](https://www.pinterest.com/pin/1150106823621412359/)의 밝은 보라색과 다채로운 카드 분위기를 참고했습니다. 화면 구성과 SVG 캐릭터는 이 정산앱을 위해 별도로 제작했으며, 레퍼런스 이미지는 포함하지 않습니다.
+
+## Android 앱(APK)
+
+GitHub Actions가 `main` 브랜치에 push할 때마다 APK를 빌드합니다(Actions 탭에서 수동 실행도 가능).
+
+1. 저장소 → **Actions** → **Android APK** → 최신 실행 → 아래 **Artifacts**의 `moim-split-apk` 다운로드
+2. zip을 풀어 나온 `.apk`를 휴대폰으로 옮겨 설치(“출처를 알 수 없는 앱 설치” 허용 필요)
+
+- 저장소에 고정된 디버그 키(`android/app/moim-debug.keystore`)로 서명하므로 새 APK를 설치하면 데이터가 유지된 채 업데이트됩니다. 개인용 배포 용도이며, Play 스토어용 정식 서명은 아닙니다.
+- 앱 데이터는 웹 버전과 따로 저장됩니다. 옮기려면 웹에서 JSON 백업 → 앱에서 불러오기를 사용하세요.
+- 앱에서 CSV·JSON 내보내기는 공유 창으로 열리며, 파일 앱·드라이브·메신저 등에 저장할 수 있습니다.
+- 로컬 빌드: Node 24, JDK 21, Android SDK 필요 → `npm ci && npm run sync && cd android && ./gradlew assembleDebug`
