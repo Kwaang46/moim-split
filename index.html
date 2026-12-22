@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f8f6fc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17141c" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<title>모임 정산 · 같이 쓰고, 기분 좋게 나눠요</title>
-<meta name="description" content="함께 쓴 돈을 기분 좋게 나누는 모임 정산. 친구별 부담액과 송금액을 정확히 계산하고, 모바일에서도 간편하게 기록하세요.">
+<title>모임in · 같이 쓰고, 기분 좋게 나눠요</title>
+<meta name="description" content="함께 쓴 돈을 기분 좋게 나누는 모임in. 친구별 부담액과 송금액을 정확히 계산하고, 모바일에서도 간편하게 기록하세요.">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <style>
 :root{--bg:#f8f6fc;--card:#fff;--ink:#26212e;--muted:#746d80;--line:#eae5f0;--green:#7436bc;--light:#f1e8fd;--red:#ac345d;--radius:24px;--pink:#f8d5e5;--mint:#cbefe7;--orange:#ffe2c4;--purple:#dac5f4;--accent:#7436bc;--field:#f5f3f8;--chip-ink:#26212e}
@@ -50,7 +50,7 @@
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <div class="shell">
- <header class="header"><div class="brand"><div class="brandmark" aria-hidden="true"><span>÷</span></div><div><p class="eyebrow">GOOD TIMES, FAIR SHARES</p><h1>모임 정산</h1></div></div><div class="header-actions"><span class="local-tag"><span class="status-dot"></span> 내 기기에 저장</span></div></header>
+ <header class="header"><div class="brand"><div class="brandmark" aria-hidden="true"><span>÷</span></div><div><p class="eyebrow">GOOD TIMES, FAIR SHARES</p><h1>모임in</h1></div></div><div class="header-actions"><span class="local-tag"><span class="status-dot"></span> 내 기기에 저장</span></div></header>
  <div id="storageWarning" class="notice" role="alert" hidden></div>
  <main id="main">
  <section id="homeView">
@@ -400,12 +400,12 @@ function workbookFor(list){
  ]);
 }
 const safeFileName=s=>s.replace(/[\\/:*?"<>|\u0000-\u001F]/g,'_').trim().slice(0,40)||'모임';
-function exportAll(){if(!groups.length){showToast('내보낼 모임이 없어요.');return;}download(`모임정산_전체_${today()}.xlsx`,workbookFor(groups),XLSX_MIME);}
-function exportCurrent(){closeMenu();if(!current)return;download(`모임정산_${safeFileName(current.name)}_${today()}.xlsx`,workbookFor([current]),XLSX_MIME);}
+function exportAll(){if(!groups.length){showToast('내보낼 모임이 없어요.');return;}download(`모임in_전체_${today()}.xlsx`,workbookFor(groups),XLSX_MIME);}
+function exportCurrent(){closeMenu();if(!current)return;download(`모임in_${safeFileName(current.name)}_${today()}.xlsx`,workbookFor([current]),XLSX_MIME);}
 
 // ---------- 정산 안내 ----------
-function settlementText(){const {transfers}=calculate();return [`모임 정산 · ${current?.name||''}`,`전체 지출: ${won(expenses.reduce((s,e)=>s+e.amount,0))}`,...(transfers.length?transfers.map(t=>`${t.from} → ${t.to}: ${won(t.amount)}`):['서로 보낼 금액이 없어요.']),'※ 송금 안내이며 실제 송금 여부는 별도 확인해주세요.'].join('\n');}
-async function shareSettlements(){const text=settlementText();try{if(nativeApp())await window.Capacitor.Plugins.Share.share({title:'모임 정산',text,dialogTitle:'정산 안내 보내기'});else await navigator.share({title:'모임 정산',text});}catch(err){if(!/cancel|abort/i.test(String(err?.name||'')+String(err?.message||err)))showToast('공유하지 못했어요. 복사 버튼을 이용해주세요.');}}
+function settlementText(){const {transfers}=calculate();return [`모임in 정산 · ${current?.name||''}`,`전체 지출: ${won(expenses.reduce((s,e)=>s+e.amount,0))}`,...(transfers.length?transfers.map(t=>`${t.from} → ${t.to}: ${won(t.amount)}`):['서로 보낼 금액이 없어요.']),'※ 송금 안내이며 실제 송금 여부는 별도 확인해주세요.'].join('\n');}
+async function shareSettlements(){const text=settlementText();try{if(nativeApp())await window.Capacitor.Plugins.Share.share({title:'모임in 정산',text,dialogTitle:'정산 안내 보내기'});else await navigator.share({title:'모임in 정산',text});}catch(err){if(!/cancel|abort/i.test(String(err?.name||'')+String(err?.message||err)))showToast('공유하지 못했어요. 복사 버튼을 이용해주세요.');}}
 async function copySettlements(){const text=settlementText();try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(text);showToast('정산 안내를 복사했어요.');}catch{const area=node('textarea');area.value=text;area.style.cssText='position:fixed;top:0;left:0;opacity:0;';document.body.append(area);area.focus();area.select();let ok=false;try{ok=document.execCommand('copy');}catch{}area.remove();$('copyBtn').focus();showToast(ok?'정산 안내를 복사했어요.':'복사가 지원되지 않아요. 화면의 정산 안내를 선택해 복사해주세요.');}}
 
 // ---------- 백업·초기화 ----------
