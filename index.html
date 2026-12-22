@@ -19,6 +19,17 @@
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s,transform .15s}button:active{transform:translateY(1px)}}
 
 .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.home-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}.group-form{display:flex;flex-direction:column;gap:16px}.group-form .primary{min-height:52px}
+.group-list{display:flex;flex-direction:column;gap:10px}.group-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;width:100%;text-align:left;white-space:normal;padding:16px 18px;border-radius:17px;font-weight:400}.gc-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:750;font-size:16px;overflow-wrap:anywhere;min-width:0}.gc-total{font-weight:800;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}.gc-meta{grid-column:1/-1;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.group-card.is-done .gc-total{color:var(--muted)}
+.badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--light);color:var(--accent);white-space:nowrap}.badge.done{background:#dcf3ec;color:#1d6652}
+.group-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}.back-btn{min-height:44px;padding:8px 12px;font-size:14px;flex-shrink:0}.group-title{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.group-title h2{overflow-wrap:anywhere;min-width:0}
+.menu{position:relative;flex-shrink:0}.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:14px;background:var(--card)}.menu summary::-webkit-details-marker{display:none}.menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:8;min-width:200px;display:flex;flex-direction:column;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #2a1d3a2e}.menu-list button{border:0;text-align:left;font-size:14px;background:transparent}
+.rename-form{display:flex;gap:8px;margin-bottom:16px}.rename-form input{flex:1;width:0}.lock{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.intro.slim{display:block;min-height:0;padding:14px;margin-bottom:20px}.intro.slim .metrics{justify-content:flex-start;margin-top:0}
+.suggest{margin-top:14px}.suggest .helper{margin-top:0}.suggest-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.suggest-list button{min-height:40px;padding:6px 12px;font-size:13px;border-style:dashed}
+.done-btn{width:100%;margin-top:16px;min-height:52px}
+.go-new{display:none}@media(max-width:759px){.has-groups #newGroupCard{order:2}.has-groups .go-new{display:inline-flex;align-items:center}.home-grid{grid-template-columns:1fr}.group-title h2{font-size:18px}}
 .field-error{color:var(--red);font-size:13px!important;font-weight:650}input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--red);background:var(--card)}.participant-list[aria-invalid=true] .participant{border-color:var(--red)}
 .part-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 @media(max-width:759px){
@@ -32,7 +43,7 @@
  .tabs{background:#2b2633}.tab-count{background:#3a3345}.participant:has(input:checked){background:#3a2a55;border-color:#7d55b3}.preview{background:#2b2340;color:#d6c3ef}
  .expense-people,.empty{background:#2a2531}.empty{border-color:#4a3e5a}.notice{background:#3a2e18;color:#f3d79f;border-color:#7a5b22}.avatar{color:#5e3f75}
  .primary{background:#7a3bc2;border-color:#7a3bc2}.primary:hover{background:#8a4bd2}button:hover{background:var(--light)}.primary:hover{color:#fff}
- .skip{background:var(--card)}input::placeholder{color:#857c92}
+ .skip{background:var(--card)}input::placeholder{color:#857c92}.badge.done{background:#1f3d35;color:#9be0cb}
 }
 </style>
 </head>
@@ -41,13 +52,26 @@
 <div class="shell">
  <header class="header"><div class="brand"><div class="brandmark" aria-hidden="true"><span>÷</span></div><div><p class="eyebrow">GOOD TIMES, FAIR SHARES</p><h1>모임 정산</h1></div></div><div class="header-actions"><span class="local-tag"><span class="status-dot"></span> 내 기기에 저장</span></div></header>
  <div id="storageWarning" class="notice" role="alert" hidden></div>
- <section class="intro" aria-label="모임 요약"><div class="intro-copy"><p class="hero-kicker">돈 얘기도, 우리답게 가볍게.</p><h2>즐거움은 함께,<br>정산은 깔끔하게.</h2><p class="hero-caption">같이 쓴 돈, 기분 좋게 나눠요.</p></div><svg class="hero-art" viewBox="0 0 240 190" role="img" aria-label="함께 웃는 분홍 꽃과 민트색 친구"><g transform="translate(18 12) rotate(-10 80 80)"><path d="M78 16C96-7 125 6 121 31C152 19 169 48 149 68C178 82 164 112 140 111C153 143 122 160 102 141C89 170 58 163 54 138C23 154 5 124 23 103C-6 87 4 58 31 58C16 31 44 11 65 28Z" fill="#f3a5ce"/><ellipse cx="63" cy="82" rx="8" ry="11" fill="#252132"/><ellipse cx="104" cy="82" rx="8" ry="11" fill="#252132"/><circle cx="65" cy="78" r="3" fill="white"/><circle cx="106" cy="78" r="3" fill="white"/><path d="M76 97q8 8 15 0" fill="none" stroke="#252132" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="45" cy="96" rx="9" ry="5" fill="#eb88b8"/><ellipse cx="122" cy="96" rx="9" ry="5" fill="#eb88b8"/></g><g transform="translate(142 104) rotate(9 40 38)"><rect width="82" height="74" rx="28" fill="#79d4c5"/><ellipse cx="26" cy="32" rx="6" ry="8" fill="#252132"/><ellipse cx="56" cy="32" rx="6" ry="8" fill="#252132"/><circle cx="28" cy="29" r="2.5" fill="white"/><circle cx="58" cy="29" r="2.5" fill="white"/><path d="M35 44q7 7 13 0" fill="none" stroke="#252132" stroke-width="3" stroke-linecap="round"/></g><path d="M205 22v20m-10-10h20" stroke="#8b53d5" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="157" r="6" fill="#f9b441"/><circle cx="221" cy="77" r="4" fill="#fff"/></svg><div class="metrics"><div class="metric"><span>우리의 총 지출</span><strong id="totalAmount">0<em>원</em></strong></div><div class="metric"><span>함께한 친구</span><strong id="friendCount">0<em>명</em></strong></div></div></section>
- <nav class="tabs" role="tablist" aria-label="정산 메뉴"><button class="tab" id="tab-record" role="tab" aria-controls="panel-record" aria-selected="true" data-tab="record"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>지출 입력</button><button class="tab" id="tab-results" role="tab" aria-controls="panel-results" aria-selected="false" tabindex="-1" data-tab="results"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></svg></span>정산 결과</button><button class="tab" id="tab-history" role="tab" aria-controls="panel-history" aria-selected="false" tabindex="-1" data-tab="history"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>지출 내역<span class="tab-count" id="expenseCount">0</span></button></nav>
  <main id="main">
+ <section id="homeView">
+ <section class="intro" aria-label="전체 요약"><div class="intro-copy"><p class="hero-kicker">돈 얘기도, 우리답게 가볍게.</p><h2>즐거움은 함께,<br>정산은 깔끔하게.</h2><p class="hero-caption">같이 쓴 돈, 기분 좋게 나눠요.</p></div><svg class="hero-art" viewBox="0 0 240 190" role="img" aria-label="함께 웃는 분홍 꽃과 민트색 친구"><g transform="translate(18 12) rotate(-10 80 80)"><path d="M78 16C96-7 125 6 121 31C152 19 169 48 149 68C178 82 164 112 140 111C153 143 122 160 102 141C89 170 58 163 54 138C23 154 5 124 23 103C-6 87 4 58 31 58C16 31 44 11 65 28Z" fill="#f3a5ce"/><ellipse cx="63" cy="82" rx="8" ry="11" fill="#252132"/><ellipse cx="104" cy="82" rx="8" ry="11" fill="#252132"/><circle cx="65" cy="78" r="3" fill="white"/><circle cx="106" cy="78" r="3" fill="white"/><path d="M76 97q8 8 15 0" fill="none" stroke="#252132" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="45" cy="96" rx="9" ry="5" fill="#eb88b8"/><ellipse cx="122" cy="96" rx="9" ry="5" fill="#eb88b8"/></g><g transform="translate(142 104) rotate(9 40 38)"><rect width="82" height="74" rx="28" fill="#79d4c5"/><ellipse cx="26" cy="32" rx="6" ry="8" fill="#252132"/><ellipse cx="56" cy="32" rx="6" ry="8" fill="#252132"/><circle cx="28" cy="29" r="2.5" fill="white"/><circle cx="58" cy="29" r="2.5" fill="white"/><path d="M35 44q7 7 13 0" fill="none" stroke="#252132" stroke-width="3" stroke-linecap="round"/></g><path d="M205 22v20m-10-10h20" stroke="#8b53d5" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="157" r="6" fill="#f9b441"/><circle cx="221" cy="77" r="4" fill="#fff"/></svg><div class="metrics"><div class="metric"><span>모든 모임 지출</span><strong id="homeTotal">0<em>원</em></strong></div><div class="metric"><span>모임</span><strong id="homeCount">0<em>개</em></strong></div></div></section>
+ <div class="home-grid" id="homeGrid">
+  <section class="card" id="newGroupCard"><div class="section-head"><div><p class="step">NEW GATHERING</p><h2>새 모임 만들기</h2><p>모임마다 따로 정산하고, 끝난 모임은 기록으로 남아요.</p></div></div>
+   <form id="groupForm" class="group-form" novalidate><div class="field"><label for="groupNameInput">모임 이름</label><input id="groupNameInput" maxlength="40" autocomplete="off" placeholder="예: 제주 여행, 12월 회식"></div><div class="field"><label for="groupDateInput">날짜</label><input type="date" id="groupDateInput"></div><button class="primary" type="submit">모임 만들기</button></form>
+  </section>
+  <section class="card"><div class="history-head"><div><p class="step">OUR GATHERINGS</p><h2>모임 목록 <span id="groupCountLabel" class="muted">0개</span></h2></div><div class="part-tools"><button id="goNewGroup" class="primary go-new">+ 새 모임</button><button id="allXlsxBtn" class="quiet">전체 엑셀 저장</button></div></div><div id="groupList" class="group-list"></div></section>
+ </div>
+ </section>
+ <section id="groupView" hidden>
+ <div class="group-bar"><button type="button" id="backHome" class="back-btn" aria-label="모임 목록으로 돌아가기">‹ 목록</button><div class="group-title"><h2 id="groupName"></h2><span id="groupStatus" class="badge"></span></div><details class="menu" id="groupMenu"><summary aria-label="모임 관리 메뉴">관리</summary><div class="menu-list"><button type="button" id="renameBtn">이름 바꾸기</button><button type="button" id="toggleDoneBtn">정산 완료로 표시</button><button type="button" id="groupXlsxBtn">이 모임 엑셀 저장</button><button type="button" id="deleteGroupBtn" class="danger">모임 삭제</button></div></details></div>
+ <form id="renameForm" class="rename-form" hidden novalidate><label for="renameInput" class="sr">모임 이름</label><input id="renameInput" maxlength="40" autocomplete="off"><button class="primary" type="submit">저장</button><button type="button" id="renameCancel">취소</button></form>
+ <div id="lockNotice" class="notice lock" hidden><span>정산 완료된 모임이에요. 기록은 그대로 보관돼요.</span><button type="button" id="reopenBtn" class="text-button">다시 열어 수정하기</button></div>
+ <section class="intro slim" aria-label="모임 요약"><div class="metrics"><div class="metric"><span>우리의 총 지출</span><strong id="totalAmount">0<em>원</em></strong></div><div class="metric"><span>함께한 친구</span><strong id="friendCount">0<em>명</em></strong></div></div></section>
+ <nav class="tabs" role="tablist" aria-label="정산 메뉴"><button class="tab" id="tab-record" role="tab" aria-controls="panel-record" aria-selected="true" data-tab="record"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>지출 입력</button><button class="tab" id="tab-results" role="tab" aria-controls="panel-results" aria-selected="false" tabindex="-1" data-tab="results"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></svg></span>정산 결과</button><button class="tab" id="tab-history" role="tab" aria-controls="panel-history" aria-selected="false" tabindex="-1" data-tab="history"><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>지출 내역<span class="tab-count" id="expenseCount">0</span></button></nav>
  <div id="panel-record" role="tabpanel" aria-labelledby="tab-record">
   <div class="record-grid" id="recordGrid">
    <section class="card friends-card" id="friendsCard"><div class="section-head"><div><p class="step">01 · FRIENDS</p><h2>누구와 함께했나요?</h2><p>정산에 참여할 사람을 추가하세요.</p></div></div>
-    <form id="friendForm" class="friend-form"><label for="newFriendName" hidden>친구 이름</label><input id="newFriendName" placeholder="이름 입력" maxlength="40" autocomplete="off" required aria-label="친구 이름"><button class="primary" type="submit">추가</button></form><div id="friendsList" class="friend-list"></div><p class="helper">지출에 기록된 사람은 해당 내역을 수정하거나 삭제한 뒤 제거할 수 있어요.</p>
+    <form id="friendForm" class="friend-form"><label for="newFriendName" hidden>친구 이름</label><input id="newFriendName" placeholder="이름 입력" maxlength="40" autocomplete="off" required aria-label="친구 이름"><button class="primary" type="submit">추가</button></form><div id="friendsList" class="friend-list"></div><div id="suggestBox" class="suggest" hidden><p class="helper">예전에 함께한 친구 · 눌러서 추가</p><div id="suggestList" class="suggest-list"></div></div><p class="helper">지출에 기록된 사람은 해당 내역을 수정하거나 삭제한 뒤 제거할 수 있어요.</p>
    </section>
    <section class="card" id="expenseCard"><div class="section-head"><div><p class="step">02 · NEW EXPENSE</p><h2 id="formTitle">어떤 즐거움에 썼나요?</h2><p>결제한 사람과 비용을 나눌 사람을 골라주세요.</p></div></div>
     <form id="expenseForm" novalidate><div class="field-grid"><div class="field"><label for="expDate">날짜</label><input type="date" id="expDate" required><small class="field-error" id="expDateError" hidden></small></div><div class="field"><label for="expPayer">결제한 사람</label><select id="expPayer" required><option value="">사람 선택</option></select><small class="field-error" id="expPayerError" hidden></small></div><div class="field wide"><label for="expDesc">지출 내용</label><input id="expDesc" placeholder="예: 저녁 식사, 카페" maxlength="120" required><small class="field-error" id="expDescError" hidden></small></div><div class="field wide"><label for="expAmount">결제 금액</label><div class="amount-wrap"><input id="expAmount" type="text" inputmode="numeric" placeholder="0" autocomplete="off" required aria-describedby="amountHint"><span>원</span></div><small id="amountHint">숫자만 입력해도 돼요. 쉼표나 “원”은 자동으로 정리돼요.</small><small class="field-error" id="expAmountError" hidden></small></div></div>
@@ -58,30 +82,39 @@
    </section>
   </div>
  </div>
- <div id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden><div id="resultEmpty" class="card empty"><strong>첫 지출을 기록해보세요.</strong><p>누가 얼마를 보내야 하는지 여기에서 확인할 수 있어요.</p><button class="primary" data-go-record>지출 입력하기</button></div><div id="resultContent" class="results-grid" hidden><section class="card"><div class="section-head"><div><p class="step">PAY & SMILE</p><h2>이렇게 나누면 끝!</h2><p>서로 주고받을 금액을 합쳐서 계산했어요.</p></div><div class="part-tools"><button id="shareBtn" class="quiet" hidden>공유</button><button id="copyBtn" class="quiet">복사</button></div></div><div id="settlementDetail"></div><p class="helper">송금 안내이며 실제 송금 여부는 확인하지 않아요.</p></section><section class="card"><div class="section-head"><div><p class="step">FAIR & SQUARE</p><h2>개인별 정산 현황</h2></div></div><div id="summaryTable"></div><p class="helper">남는 금액은 각 지출의 참여자 표시 순서대로 1원씩 배분해 전체 합계를 맞춰요.</p></section></div></div>
- <div id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden><section class="card"><div class="history-head"><div><p class="step">OUR GOOD TIMES</p><h2>지출 내역 <span id="historyCount" class="muted">0건</span></h2></div><button id="csvBtn" class="quiet">CSV 저장</button></div><div id="historyList" class="history-list"></div></section></div>
+ <div id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden><div id="resultEmpty" class="card empty"><strong>첫 지출을 기록해보세요.</strong><p>누가 얼마를 보내야 하는지 여기에서 확인할 수 있어요.</p><button class="primary" data-go-record>지출 입력하기</button></div><div id="resultContent" class="results-grid" hidden><section class="card"><div class="section-head"><div><p class="step">PAY & SMILE</p><h2>이렇게 나누면 끝!</h2><p>서로 주고받을 금액을 합쳐서 계산했어요.</p></div><div class="part-tools"><button id="shareBtn" class="quiet" hidden>공유</button><button id="copyBtn" class="quiet">복사</button></div></div><div id="settlementDetail"></div><button type="button" id="markDoneBtn" class="primary done-btn" hidden>모두 송금했어요 · 정산 완료</button><p class="helper">송금 안내이며 실제 송금 여부는 확인하지 않아요.</p></section><section class="card"><div class="section-head"><div><p class="step">FAIR & SQUARE</p><h2>개인별 정산 현황</h2></div></div><div id="summaryTable"></div><p class="helper">남는 금액은 각 지출의 참여자 표시 순서대로 1원씩 배분해 전체 합계를 맞춰요.</p></section></div></div>
+ <div id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden><section class="card"><div class="history-head"><div><p class="step">OUR GOOD TIMES</p><h2>지출 내역 <span id="historyCount" class="muted">0건</span></h2></div><button id="xlsxBtn" class="quiet">엑셀 저장</button></div><div id="historyList" class="history-list"></div></section></div>
+ </section>
  </main>
- <details class="data-tools"><summary>데이터 백업 및 관리</summary><div class="tool-row"><button id="backupBtn">백업 파일 저장</button><button id="importBtn">백업 불러오기</button><button id="resetBtn" class="danger">전체 초기화</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><p class="footnote">이 기기에 자동 저장됩니다. 다른 기기와 자동 동기화되지 않으며, 앱이나 브라우저 데이터를 지우면 사라질 수 있어요.<br>휴대폰으로 옮길 때는 백업 파일을 저장한 뒤 새 기기에서 불러오세요. 백업 파일에는 이름과 지출 내역이 포함돼요.</p></details>
+ <details class="data-tools"><summary>데이터 백업 및 관리</summary><div class="tool-row"><button id="backupBtn">백업 파일 저장</button><button id="importBtn">백업 불러오기</button><button id="resetBtn" class="danger">모든 모임 초기화</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><p class="footnote">이 기기에 자동 저장됩니다. 다른 기기와 자동 동기화되지 않으며, 앱이나 브라우저 데이터를 지우면 사라질 수 있어요.<br>휴대폰으로 옮길 때는 백업 파일을 저장한 뒤 새 기기에서 불러오세요. 백업 파일에는 모든 모임의 이름과 지출 내역이 포함돼요.</p></details>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button id="undoBtn" hidden>되돌리기</button></div>
 <script>
 'use strict';
-const KEY='expenseSplitterDataV2', LEGACY_KEY='expenseSplitterData';
+const KEY='moimSplitDataV3',KEY_V2='expenseSplitterDataV2',LEGACY_KEY='expenseSplitterData';
 const $=id=>document.getElementById(id);
-let friends=[],expenses=[],editingId=null,toastTimer,undoAction=null,storageBlocked=false;
+// groups: 모든 모임. current: 열려 있는 모임. friends/expenses: current의 목록(저장할 때 current에 다시 반영).
+let groups=[],current=null,friends=[],expenses=[],editingId=null,toastTimer,undoAction=null,storageBlocked=false,pushedGroup=false;
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const fmtDate=v=>v?v.replaceAll('-','. '):'';
 const uid=()=>globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const nativeApp=()=>window.Capacitor?.isNativePlatform?.()===true;
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function showToast(message,undo=null){clearTimeout(toastTimer);$('toastText').textContent=message;$('toast').hidden=false;undoAction=undo;$('undoBtn').hidden=!undo;toastTimer=setTimeout(()=>{$('toast').hidden=true;undoAction=null;},undo?12000:4500);}
 function warning(text){$('storageWarning').textContent=text;$('storageWarning').hidden=false;}
-function snapshot(){return {version:2,friends:[...friends],expenses:expenses.map(e=>({...e,participants:[...e.participants]}))};}
-function saveData(){if(storageBlocked)return;try{localStorage.setItem(KEY,JSON.stringify(snapshot()));$('storageWarning').hidden=true;}catch{warning('자동 저장을 사용할 수 없어요. 현재 내용은 화면에 유지됩니다. 창을 닫기 전에 백업 파일을 저장하세요.');}}
+const groupTotal=g=>g.expenses.reduce((s,e)=>s+e.amount,0);
+const locked=()=>current?.status==='done';
+function makeGroup(name,date,data={}){return {id:uid(),name,date,createdAt:new Date().toISOString(),status:'open',settledAt:null,friends:data.friends||[],expenses:data.expenses||[]};}
+function firstDate(list){return list.reduce((min,e)=>!min||e.date<min?e.date:min,'')||today();}
+function syncCurrent(){if(current){current.friends=friends;current.expenses=expenses;}}
+function snapshot(){syncCurrent();return {version:3,groups:groups.map(g=>({id:g.id,name:g.name,date:g.date,createdAt:g.createdAt,status:g.status,settledAt:g.settledAt||null,friends:[...g.friends],expenses:g.expenses.map(e=>({...e,participants:[...e.participants]}))}))};}
+function saveData(){syncCurrent();if(storageBlocked)return;try{localStorage.setItem(KEY,JSON.stringify(snapshot()));$('storageWarning').hidden=true;}catch{warning('자동 저장을 사용할 수 없어요. 현재 내용은 화면에 유지됩니다. 창을 닫기 전에 백업 파일을 저장하세요.');}}
 function validDate(value){if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+'T12:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value;}
-function validateData(raw){
+// 한 모임 분량(친구·지출) 검증. 이전 형식(v2) 백업과 저장 데이터에도 사용.
+function validateMembers(raw){
  if(!raw||!Array.isArray(raw.friends)||!Array.isArray(raw.expenses))throw Error('친구와 지출 목록이 없는 파일이에요.');
- if(raw.version!==undefined&&raw.version!==2)throw Error('지원하지 않는 백업 버전이에요.');
- if(raw.friends.length>500||raw.expenses.length>10000)throw Error('친구 500명, 지출 10,000건까지 불러올 수 있어요.');
+ if(raw.friends.length>500||raw.expenses.length>10000)throw Error('모임마다 친구 500명, 지출 10,000건까지 불러올 수 있어요.');
  const fs=[],es=[],ids=new Set();let sum=0,recovered=0;
  const name=value=>{if(typeof value!=='string'||!value.trim()||value.length>40)throw Error('친구 이름을 확인해주세요.');return value;};
  raw.friends.forEach(f=>{name(f);if(fs.includes(f))throw Error('중복된 친구 이름이 있어요.');fs.push(f);});
@@ -96,23 +129,134 @@ function validateData(raw){
  }
  return {friends:fs,expenses:es,recovered};
 }
-function loadData(){
- try{const current=localStorage.getItem(KEY),legacy=current===null?localStorage.getItem(LEGACY_KEY):null;const raw=current??legacy;if(raw===null)return;const parsed=validateData(JSON.parse(raw));friends=parsed.friends;expenses=parsed.expenses;if(legacy!==null||parsed.recovered){saveData();showToast(parsed.recovered?'지출에 남아 있던 친구를 목록에 복구했어요.':'기존 정산 데이터를 가져왔어요.');}}
- catch{storageBlocked=true;warning('저장된 데이터를 읽지 못했어요. 기존 저장 내용은 덮어쓰지 않습니다. 새로 입력한 내용은 백업으로 보관하거나, 정상 백업을 불러와 저장을 복구하세요.');}
+function validateBackup(raw){
+ if(!raw||typeof raw!=='object')throw Error('백업 파일 형식이 아니에요.');
+ if(raw.version===3){
+  if(!Array.isArray(raw.groups))throw Error('모임 목록이 없는 파일이에요.');
+  if(raw.groups.length>1000)throw Error('모임은 1,000개까지 불러올 수 있어요.');
+  const gs=[],ids=new Set();let recovered=0;
+  for(const g of raw.groups){
+   if(!g||typeof g.name!=='string'||!g.name.trim()||g.name.length>40)throw Error('모임 이름을 확인해주세요.');
+   const m=validateMembers(g);recovered+=m.recovered;
+   let id=typeof g.id==='string'&&g.id?g.id:uid();if(ids.has(id))id=uid();ids.add(id);
+   gs.push({id,name:g.name.trim(),date:validDate(g.date)?g.date:firstDate(m.expenses),createdAt:typeof g.createdAt==='string'?g.createdAt:new Date().toISOString(),status:g.status==='done'?'done':'open',settledAt:validDate(g.settledAt)?g.settledAt:null,friends:m.friends,expenses:m.expenses});
+  }
+  return {kind:'v3',groups:gs,recovered};
+ }
+ if(raw.version===undefined||raw.version===2){const m=validateMembers(raw);return {kind:'v2',groups:[makeGroup('가져온 모임',firstDate(m.expenses),m)],recovered:m.recovered};}
+ throw Error('지원하지 않는 백업 버전이에요.');
 }
+function loadData(){
+ try{
+  const raw3=localStorage.getItem(KEY);
+  if(raw3!==null){const parsed=validateBackup(JSON.parse(raw3));if(parsed.kind!=='v3')throw Error('형식 오류');groups=parsed.groups;if(parsed.recovered){saveData();showToast('지출에 남아 있던 친구를 목록에 복구했어요.');}return;}
+  // 이전 버전(모임 1개) 데이터를 첫 모임으로 옮김. 이전 저장 내용은 지우지 않고 그대로 둠.
+  const old=localStorage.getItem(KEY_V2)??localStorage.getItem(LEGACY_KEY);if(old===null)return;
+  const m=validateMembers(JSON.parse(old));
+  if(m.friends.length||m.expenses.length){groups=[makeGroup('나의 첫 모임',firstDate(m.expenses),m)];saveData();showToast('기존 정산 내용을 ‘나의 첫 모임’으로 옮겼어요.');}
+ }catch{storageBlocked=true;warning('저장된 데이터를 읽지 못했어요. 기존 저장 내용은 덮어쓰지 않습니다. 새로 입력한 내용은 백업으로 보관하거나, 정상 백업을 불러와 저장을 복구하세요.');}
+}
+function lockedGuard(){if(!locked())return false;showToast('정산 완료된 모임이에요. ‘다시 열어 수정하기’ 후 바꿀 수 있어요.');return true;}
+
+// ---------- 화면 전환 ----------
+const baseUrl=()=>location.href.split('#')[0];
+function showHome(){
+ syncCurrent();current=null;friends=[];expenses=[];editingId=null;
+ $('groupMenu').open=false;$('renameForm').hidden=true;$('groupView').hidden=true;$('homeView').hidden=false;
+ renderHome();window.scrollTo({top:0,behavior:'instant'});
+}
+function openGroup(id,{push=true}={}){
+ const g=groups.find(x=>x.id===id);if(!g){showHome();return;}
+ syncCurrent();current=g;friends=g.friends;expenses=g.expenses;
+ resetForm();$('friendForm').reset();$('expDate').value=today();$('renameForm').hidden=true;$('groupMenu').open=false;
+ $('homeView').hidden=true;$('groupView').hidden=false;
+ renderFriends(friends);renderGroup();switchTab(locked()?'results':'record');
+ if(push){history.pushState({g:id},'','#g='+encodeURIComponent(id));pushedGroup=true;}
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function goHome(){if(pushedGroup&&history.state?.g){history.back();return;}pushedGroup=false;history.replaceState(null,'',baseUrl());showHome();}
+window.addEventListener('popstate',event=>{const id=event.state?.g;if(id&&groups.some(g=>g.id===id)){pushedGroup=true;openGroup(id,{push:false});}else{pushedGroup=false;showHome();}});
+
+// ---------- 모임 목록 ----------
+function defaultGroupName(date){const [,m,d]=date.split('-');return `${Number(m)}월 ${Number(d)}일 모임`;}
+function createGroup(event){
+ event.preventDefault();if(groups.length>=1000){showToast('모임은 1,000개까지 만들 수 있어요.');return;}
+ const date=validDate($('groupDateInput').value)?$('groupDateInput').value:today();
+ const name=$('groupNameInput').value.trim()||defaultGroupName(date);
+ const g=makeGroup(name,date);groups.push(g);saveData();$('groupForm').reset();$('groupDateInput').value=today();
+ openGroup(g.id);showToast('새 모임을 만들었어요. 함께한 친구부터 추가해보세요.');
+}
+function renderHome(){
+ document.body.classList.toggle('compact',groups.length>0);$('homeGrid').classList.toggle('has-groups',groups.length>0);
+ const total=groups.reduce((s,g)=>s+groupTotal(g),0);
+ $('homeTotal').replaceChildren(document.createTextNode(total.toLocaleString('ko-KR')),node('em','','원'));
+ $('homeCount').replaceChildren(document.createTextNode(groups.length),node('em','','개'));
+ $('groupCountLabel').textContent=groups.length+'개';$('allXlsxBtn').disabled=!groups.length;
+ const list=$('groupList');list.replaceChildren();
+ if(!groups.length){const empty=node('div','empty');empty.append(node('strong','','아직 만든 모임이 없어요.'),node('p','','새 모임을 만들고 함께한 친구와 지출을 기록해보세요.'));list.append(empty);return;}
+ const sorted=[...groups].sort((a,b)=>(a.status==='done')-(b.status==='done')||b.date.localeCompare(a.date)||b.createdAt.localeCompare(a.createdAt));
+ for(const g of sorted){
+  const done=g.status==='done',btn=node('button','group-card'+(done?' is-done':''));btn.type='button';
+  const name=node('span','gc-name');name.append(node('span','',g.name),node('span','badge'+(done?' done':''),done?'정산 완료':'진행 중'));
+  const {transfers}=calculateFor(g.friends,g.expenses);
+  const state=done?`정산 완료 ${fmtDate(g.settledAt||g.date)}`:!g.expenses.length?'지출 없음':transfers.length?`송금 ${transfers.length}건 남음`:'주고받을 돈 없음';
+  btn.append(name,node('span','gc-total',won(groupTotal(g))),node('span','gc-meta',`${fmtDate(g.date)} · ${g.friends.length}명 · 지출 ${g.expenses.length}건 · ${state}`));
+  btn.addEventListener('click',()=>openGroup(g.id));list.append(btn);
+ }
+}
+
+// ---------- 모임 관리 ----------
+function closeMenu(){$('groupMenu').open=false;}
+function openRename(){closeMenu();$('renameInput').value=current.name;$('renameForm').hidden=false;$('renameInput').focus();$('renameInput').select();}
+function closeRename(){$('renameForm').hidden=true;}
+function saveRename(event){event.preventDefault();const name=$('renameInput').value.trim();if(!name){$('renameInput').focus();showToast('모임 이름을 입력해주세요.');return;}current.name=name;saveData();closeRename();renderGroup();showToast('모임 이름을 바꿨어요.');}
+function toggleDone(){
+ closeMenu();
+ if(locked()){current.status='open';current.settledAt=null;saveData();renderGroup();renderFriends(friends);showToast('모임을 다시 열었어요. 이제 수정할 수 있어요.');return;}
+ if(editingId!==null)resetForm();
+ current.status='done';current.settledAt=today();saveData();renderFriends(friends);renderGroup();switchTab('results');window.scrollTo({top:0,behavior:'instant'});
+ showToast('정산 완료로 표시했어요. 기록은 모임 목록에 남아요.');
+}
+function deleteGroup(){
+ closeMenu();const g=current,index=groups.indexOf(g);if(index<0)return;
+ if(!confirm(`‘${g.name}’ 모임을 삭제할까요?\n친구 ${friends.length}명과 지출 ${expenses.length}건이 함께 삭제돼요.`))return;
+ syncCurrent();groups.splice(index,1);current=null;friends=[];expenses=[];editingId=null;saveData();goHome();
+ showToast('모임을 삭제했어요.',()=>{groups.splice(Math.min(index,groups.length),0,g);saveData();if(!current)renderHome();showToast('삭제한 모임을 복원했어요.');});
+}
+
+// ---------- 친구 ----------
 function chosen(){return [...document.querySelectorAll('.part-check:checked')].map(el=>el.value);}
 function renderFriends(selection){
- const payer=$('expPayer').value,selected=selection??chosen();
+ const payer=$('expPayer').value,selected=selection??chosen(),readOnly=locked();
  $('friendsList').replaceChildren();$('participantsList').replaceChildren();$('expPayer').replaceChildren(new Option('사람 선택',''));
  if(!friends.length){$('friendsList').append(node('p','helper','아직 등록된 사람이 없어요.'));$('participantsList').append(node('p','helper','먼저 함께한 사람을 추가해주세요.'));}
  friends.forEach(f=>{
-  const chip=node('div','friend'),avatar=node('span','avatar',f.slice(0,1));avatar.setAttribute('aria-hidden','true');const remove=node('button','icon-btn','×');remove.type='button';remove.setAttribute('aria-label',`${f} 삭제`);remove.addEventListener('click',()=>removeFriend(f));chip.append(avatar,node('span','friend-name',f),remove);$('friendsList').append(chip);
+  const chip=node('div','friend'),avatar=node('span','avatar',f.slice(0,1));avatar.setAttribute('aria-hidden','true');chip.append(avatar,node('span','friend-name',f));
+  if(!readOnly){const remove=node('button','icon-btn','×');remove.type='button';remove.setAttribute('aria-label',`${f} 삭제`);remove.addEventListener('click',()=>removeFriend(f));chip.append(remove);}
+  $('friendsList').append(chip);
   $('expPayer').add(new Option(f,f));const label=node('label','participant'),check=node('input','part-check');check.type='checkbox';check.value=f;check.checked=selected.includes(f);check.addEventListener('change',renderPreview);label.append(check,document.createTextNode(f));$('participantsList').append(label);
  });
- $('expPayer').value=friends.includes(payer)?payer:'';renderPreview();
+ $('expPayer').value=friends.includes(payer)?payer:'';renderSuggestions();renderPreview();
 }
-function addFriend(event){event.preventDefault();const name=$('newFriendName').value.trim();if(!name)return;if(friends.includes(name)){showToast('이미 등록된 이름이에요. 동명이인은 구분해서 입력해주세요.');return;}if(friends.length>=500){showToast('친구는 500명까지 등록할 수 있어요.');return;}const selected=chosen();friends.push(name);$('newFriendName').value='';saveData();renderFriends([...selected,name]);renderOverview();$('newFriendName').focus();}
-function removeFriend(name){if(expenses.some(e=>e.payer===name||e.participants.includes(name))){showToast('이 친구가 포함된 지출을 먼저 수정하거나 삭제해주세요.');return;}friends=friends.filter(f=>f!==name);saveData();renderFriends();renderOverview();}
+// 다른 모임에 있었던 친구를 자주 함께한 순서로 제안
+function renderSuggestions(){
+ const box=$('suggestBox'),list=$('suggestList');list.replaceChildren();
+ if(!current||locked()){box.hidden=true;return;}
+ const count=new Map();for(const g of groups)if(g!==current)for(const f of g.friends)if(!friends.includes(f))count.set(f,(count.get(f)||0)+1);
+ const names=[...count].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko')).slice(0,15).map(([n])=>n);
+ box.hidden=!names.length;
+ for(const n of names){const b=node('button','',`+ ${n}`);b.type='button';b.setAttribute('aria-label',`${n} 추가`);b.addEventListener('click',()=>addFriendName(n));list.append(b);}
+}
+function addFriendName(name){
+ if(lockedGuard())return false;
+ if(friends.includes(name)){showToast('이미 등록된 이름이에요. 동명이인은 구분해서 입력해주세요.');return false;}
+ if(friends.length>=500){showToast('친구는 500명까지 등록할 수 있어요.');return false;}
+ const selected=chosen();friends.push(name);saveData();renderFriends([...selected,name]);renderGroup();return true;
+}
+function addFriend(event){event.preventDefault();const name=$('newFriendName').value.trim();if(!name)return;if(addFriendName(name))$('newFriendName').value='';$('newFriendName').focus();}
+function removeFriend(name){if(lockedGuard())return;if(expenses.some(e=>e.payer===name||e.participants.includes(name))){showToast('이 친구가 포함된 지출을 먼저 수정하거나 삭제해주세요.');return;}friends=friends.filter(f=>f!==name);saveData();renderFriends();renderGroup();}
+
+// ---------- 지출 ----------
 function amountValue(){const raw=$('expAmount').value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[\s,，₩원]/g,'');if(!/^\d{1,16}$/.test(raw))return NaN;return Number(raw);}
 const errorFields=['expDate','expPayer','expDesc','expAmount','participantsList'];
 function setError(id,message){const el=$(id),err=$(id+'Error');err.textContent=message;err.hidden=false;el.setAttribute('aria-invalid','true');const ids=(el.getAttribute('aria-describedby')||'').split(' ').filter(Boolean);if(!ids.includes(id+'Error'))el.setAttribute('aria-describedby',[...ids,id+'Error'].join(' '));}
@@ -120,17 +264,19 @@ function clearError(id){const el=$(id),err=$(id+'Error');if(err.hidden)return;er
 function clearErrors(){errorFields.forEach(clearError);}
 function renderPreview(){const amount=amountValue(),parts=chosen();if(!Number.isSafeInteger(amount)||amount<=0||!parts.length){$('splitPreview').textContent='금액과 참여자를 선택하면 1인당 부담액을 보여드려요.';return;}const base=Math.floor(amount/parts.length),extra=amount%parts.length;$('splitPreview').textContent=extra?`${parts.length}명이 나눠요 · ${won(base)}씩 + 앞 ${extra}명에게 1원씩 배분`:`${parts.length}명이 나눠요 · 1인당 ${won(base)}`;}
 function splitExpense(e){const base=Math.floor(e.amount/e.participants.length),remainder=e.amount%e.participants.length;return e.participants.map((name,index)=>({name,amount:base+(index<remainder?1:0)}));}
-function calculate(){
- const totals=new Map(friends.map(f=>[f,{paid:0,consumed:0}]));
- for(const e of expenses){totals.get(e.payer).paid+=e.amount;for(const part of splitExpense(e))totals.get(part.name).consumed+=part.amount;}
+function calculateFor(fr,ex){
+ const totals=new Map(fr.map(f=>[f,{paid:0,consumed:0}]));
+ for(const e of ex){totals.get(e.payer).paid+=e.amount;for(const part of splitExpense(e))totals.get(part.name).consumed+=part.amount;}
  const debts=[],credits=[];for(const [name,t] of totals){const net=t.paid-t.consumed;if(net<0)debts.push({name,amount:-net});if(net>0)credits.push({name,amount:net});}
  debts.sort((a,b)=>b.amount-a.amount);credits.sort((a,b)=>b.amount-a.amount);const transfers=[];let d=0,c=0;
  while(d<debts.length&&c<credits.length){const amount=Math.min(debts[d].amount,credits[c].amount);transfers.push({from:debts[d].name,to:credits[c].name,amount});debts[d].amount-=amount;credits[c].amount-=amount;if(debts[d].amount===0)d++;if(credits[c].amount===0)c++;}
  return {totals,transfers};
 }
+const calculate=()=>calculateFor(friends,expenses);
 function resetForm(){clearErrors();editingId=null;$('formTitle').textContent='어떤 즐거움에 썼나요?';$('actionBtn').textContent='지출 추가하기';$('cancelBtn').hidden=true;$('expDesc').value='';$('expAmount').value='';renderPreview();}
 function addExpense(event){
- event.preventDefault();const date=$('expDate').value,desc=$('expDesc').value.trim(),amount=amountValue(),payer=$('expPayer').value,participants=chosen();
+ event.preventDefault();if(lockedGuard())return;
+ const date=$('expDate').value,desc=$('expDesc').value.trim(),amount=amountValue(),payer=$('expPayer').value,participants=chosen();
  clearErrors();const problems=[];
  if(!validDate(date))problems.push(['expDate','올바른 날짜를 입력해주세요.']);
  if(!friends.includes(payer))problems.push(['expPayer',friends.length?'결제한 사람을 선택해주세요.':'먼저 위에서 함께한 친구를 추가해주세요.']);
@@ -139,16 +285,35 @@ function addExpense(event){
  else if(!Number.isSafeInteger(expenses.filter(e=>e.id!==editingId).reduce((s,e)=>s+e.amount,0)+amount))problems.push(['expAmount','합계 금액이 처리 가능한 범위를 초과해요.']);
  if(!participants.length)problems.push(['participantsList','비용을 나눌 사람을 한 명 이상 선택해주세요.']);
  if(problems.length){problems.forEach(([id,msg])=>setError(id,msg));const [first]=problems[0];const target=first==='participantsList'?(document.querySelector('.part-check')||$('goFriends')):$(first);target.scrollIntoView({block:'center'});target.focus({preventScroll:true});return;}
- if(editingId===null&&expenses.length>=10000){showToast('지출은 10,000건까지 등록할 수 있어요.');return;}
+ if(editingId===null&&expenses.length>=10000){showToast('지출은 모임마다 10,000건까지 등록할 수 있어요.');return;}
  const wasEditing=editingId!==null,item={id:editingId??uid(),date,desc,amount,payer,participants};
  if(wasEditing){const index=expenses.findIndex(e=>e.id===editingId);if(index<0){resetForm();showToast('수정할 내역이 없어 입력을 초기화했어요.');return;}expenses[index]=item;}else expenses.push(item);
- saveData();resetForm();renderOverview();showToast(wasEditing?'지출 내역을 수정했어요.':'지출을 추가했어요. 정산 결과에서 보낼 금액을 확인하세요.');
+ saveData();resetForm();renderGroup();showToast(wasEditing?'지출 내역을 수정했어요.':'지출을 추가했어요. 정산 결과에서 보낼 금액을 확인하세요.');
 }
-function editExpense(id){const e=expenses.find(e=>e.id===id);if(!e)return;editingId=id;$('formTitle').textContent='지출 수정하기';$('actionBtn').textContent='수정 내용 저장';$('cancelBtn').hidden=false;renderFriends(e.participants);$('expDate').value=e.date;$('expDesc').value=e.desc;$('expAmount').value=e.amount.toLocaleString('ko-KR');$('expPayer').value=e.payer;renderPreview();switchTab('record');$('expenseCard').scrollIntoView({block:'start'});$('expDesc').focus({preventScroll:true});}
-function deleteExpense(id){const index=expenses.findIndex(e=>e.id===id);if(index<0)return;const item=expenses[index];expenses.splice(index,1);if(editingId===id)resetForm();saveData();renderOverview();showToast('지출을 삭제했어요.',()=>{if(!Number.isSafeInteger(expenses.reduce((s,e)=>s+e.amount,0)+item.amount)){showToast('금액 한도를 초과해 복원할 수 없어요.');return;}for(const f of [item.payer,...item.participants])if(!friends.includes(f))friends.push(f);expenses.splice(Math.min(index,expenses.length),0,item);saveData();renderFriends();renderOverview();showToast('삭제한 지출을 복원했어요.');});}
-function renderOverview(){
- document.body.classList.toggle('compact',friends.length>0||expenses.length>0);$('recordGrid').classList.toggle('has-friends',friends.length>=2&&expenses.length>0);
- const total=expenses.reduce((s,e)=>s+e.amount,0);$('totalAmount').replaceChildren(document.createTextNode(total.toLocaleString('ko-KR')),node('em','', '원'));$('friendCount').replaceChildren(document.createTextNode(friends.length),node('em','','명'));$('expenseCount').textContent=expenses.length;$('historyCount').textContent=expenses.length+'건';$('resultEmpty').hidden=expenses.length>0;$('resultContent').hidden=expenses.length===0;$('csvBtn').disabled=!expenses.length;
+function editExpense(id){if(lockedGuard())return;const e=expenses.find(e=>e.id===id);if(!e)return;editingId=id;$('formTitle').textContent='지출 수정하기';$('actionBtn').textContent='수정 내용 저장';$('cancelBtn').hidden=false;renderFriends(e.participants);$('expDate').value=e.date;$('expDesc').value=e.desc;$('expAmount').value=e.amount.toLocaleString('ko-KR');$('expPayer').value=e.payer;renderPreview();switchTab('record');$('expenseCard').scrollIntoView({block:'start'});$('expDesc').focus({preventScroll:true});}
+function deleteExpense(id){
+ if(lockedGuard())return;const index=expenses.findIndex(e=>e.id===id);if(index<0)return;
+ const g=current,item=expenses[index];expenses.splice(index,1);if(editingId===id)resetForm();saveData();renderGroup();
+ // 되돌리기는 다른 화면으로 이동한 뒤에도 원래 모임에 복원
+ showToast('지출을 삭제했어요.',()=>{
+  syncCurrent();if(!groups.includes(g)){showToast('모임이 삭제되어 복원할 수 없어요.');return;}
+  if(!Number.isSafeInteger(groupTotal(g)+item.amount)){showToast('금액 한도를 초과해 복원할 수 없어요.');return;}
+  for(const f of [item.payer,...item.participants])if(!g.friends.includes(f))g.friends.push(f);
+  g.expenses.splice(Math.min(index,g.expenses.length),0,item);
+  if(current===g){friends=g.friends;expenses=g.expenses;saveData();renderFriends();renderGroup();}else{saveData();if(!current)renderHome();}
+  showToast('삭제한 지출을 복원했어요.');
+ });
+}
+
+// ---------- 모임 화면 그리기 ----------
+function renderGroup(){
+ if(!current)return;const readOnly=locked();
+ $('groupName').textContent=current.name;$('groupStatus').textContent=readOnly?'정산 완료':'진행 중';$('groupStatus').className='badge'+(readOnly?' done':'');
+ $('lockNotice').hidden=!readOnly;$('tab-record').hidden=readOnly;$('toggleDoneBtn').textContent=readOnly?'다시 열기':'정산 완료로 표시';$('renameBtn').hidden=readOnly;
+ $('markDoneBtn').hidden=readOnly||!expenses.length;
+ $('recordGrid').classList.toggle('has-friends',friends.length>=2&&expenses.length>0);
+ const total=expenses.reduce((s,e)=>s+e.amount,0);$('totalAmount').replaceChildren(document.createTextNode(total.toLocaleString('ko-KR')),node('em','', '원'));$('friendCount').replaceChildren(document.createTextNode(friends.length),node('em','','명'));$('expenseCount').textContent=expenses.length;$('historyCount').textContent=expenses.length+'건';$('resultEmpty').hidden=expenses.length>0;$('resultContent').hidden=expenses.length===0;$('xlsxBtn').disabled=!expenses.length;
+ document.querySelector('#resultEmpty [data-go-record]').hidden=readOnly;
  const {totals,transfers}=calculate();$('settlementDetail').replaceChildren();$('summaryTable').replaceChildren();
  if(!transfers.length)$('settlementDetail').append(node('div','empty','서로 보낼 금액이 없어요.'));
  for(const t of transfers){const row=node('div','result-row'),route=node('div','transfer-route');route.append(node('strong','',t.from),node('span','arrow','→'),node('strong','',t.to));row.append(route,node('span','transfer-amount',won(t.amount)));$('settlementDetail').append(row);}
@@ -156,31 +321,129 @@ function renderOverview(){
  renderHistory();
 }
 function renderHistory(){
- $('historyList').replaceChildren();if(!expenses.length){const empty=node('div','empty');empty.append(node('strong','','아직 기록된 지출이 없어요.'),node('p','','함께 쓴 첫 지출을 입력해보세요.'));$('historyList').append(empty);return;}
+ $('historyList').replaceChildren();if(!expenses.length){const empty=node('div','empty');empty.append(node('strong','','아직 기록된 지출이 없어요.'),node('p','',locked()?'이 모임에는 기록된 지출이 없어요.':'함께 쓴 첫 지출을 입력해보세요.'));$('historyList').append(empty);return;}
+ const readOnly=locked();
  [...expenses].reverse().sort((a,b)=>b.date.localeCompare(a.date)).forEach(e=>{
-  const row=node('article','expense'),info=node('div');info.append(node('p','expense-date',e.date.replaceAll('-','. ')),node('h3','expense-title',e.desc),node('p','expense-meta',`결제한 사람 · ${e.payer}`));
-  const actions=node('div','expense-actions'),edit=node('button','quiet','수정'),del=node('button','danger','삭제');edit.setAttribute('aria-label',`${e.desc} 수정`);del.setAttribute('aria-label',`${e.desc} 삭제`);edit.addEventListener('click',()=>editExpense(e.id));del.addEventListener('click',()=>deleteExpense(e.id));actions.append(edit,del);row.append(info,node('p','expense-amount',won(e.amount)),node('p','expense-people',`함께 나눈 ${e.participants.length}명 · ${e.participants.join(', ')}`),actions);$('historyList').append(row);
+  const row=node('article','expense'),info=node('div');info.append(node('p','expense-date',fmtDate(e.date)),node('h3','expense-title',e.desc),node('p','expense-meta',`결제한 사람 · ${e.payer}`));
+  row.append(info,node('p','expense-amount',won(e.amount)),node('p','expense-people',`함께 나눈 ${e.participants.length}명 · ${e.participants.join(', ')}`));
+  if(!readOnly){const actions=node('div','expense-actions'),edit=node('button','quiet','수정'),del=node('button','danger','삭제');edit.setAttribute('aria-label',`${e.desc} 수정`);del.setAttribute('aria-label',`${e.desc} 삭제`);edit.addEventListener('click',()=>editExpense(e.id));del.addEventListener('click',()=>deleteExpense(e.id));actions.append(edit,del);row.append(actions);}
+  $('historyList').append(row);
  });
 }
-function switchTab(tab,focus=false){document.querySelectorAll('[data-tab]').forEach(button=>{const active=button.dataset.tab===tab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;$('panel-'+button.dataset.tab).hidden=!active;if(active&&focus)button.focus();});}
-async function download(filename,text,type){const cap=window.Capacitor;if(cap?.isNativePlatform?.()){try{const {Filesystem,Share}=cap.Plugins;const {uri}=await Filesystem.writeFile({path:filename,data:text,directory:'CACHE',encoding:'utf8'});await Share.share({title:filename,files:[uri],dialogTitle:'파일 저장 또는 공유'});}catch(err){if(!/cancel/i.test(String(err?.message||err)))showToast('파일을 내보내지 못했어요.');}return;}const url=URL.createObjectURL(new Blob([text],{type})),link=node('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function csvCell(value){let text=String(value);if(/^[\s]*[=+@-]/.test(text)||/^[\t\r\n]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';}
-function downloadCSV(){const rows=[['날짜','내용','금액(원)','결제자','참여자'],...expenses.map(e=>[e.date,e.desc,e.amount,e.payer,e.participants.join('; ')])];download(`정산내역_${today()}.csv`,'\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8;');}
-function settlementText(){const {transfers}=calculate();return ['모임 정산',`전체 지출: ${won(expenses.reduce((s,e)=>s+e.amount,0))}`,...(transfers.length?transfers.map(t=>`${t.from} → ${t.to}: ${won(t.amount)}`):['서로 보낼 금액이 없어요.']),'※ 송금 안내이며 실제 송금 여부는 별도 확인해주세요.'].join('\n');}
-const nativeApp=()=>window.Capacitor?.isNativePlatform?.()===true;
+const visibleTabs=()=>[...document.querySelectorAll('[data-tab]')].filter(b=>!b.hidden);
+function switchTab(tab,focus=false){if(tab==='record'&&locked())tab='results';document.querySelectorAll('[data-tab]').forEach(button=>{const active=button.dataset.tab===tab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;$('panel-'+button.dataset.tab).hidden=!active;if(active&&focus)button.focus();});}
+
+// ---------- 파일 내보내기 ----------
+function toBase64(bytes){let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s);}
+async function download(filename,data,type){
+ if(nativeApp()){try{const {Filesystem,Share}=window.Capacitor.Plugins;const binary=data instanceof Uint8Array;const {uri}=await Filesystem.writeFile(binary?{path:filename,data:toBase64(data),directory:'CACHE'}:{path:filename,data,directory:'CACHE',encoding:'utf8'});await Share.share({title:filename,files:[uri],dialogTitle:'파일 저장 또는 공유'});}catch(err){if(!/cancel/i.test(String(err?.message||err)))showToast('파일을 내보내지 못했어요.');}return;}
+ const url=URL.createObjectURL(new Blob([data],{type})),link=node('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+// 외부 라이브러리 없이 .xlsx(무압축 ZIP + SpreadsheetML)를 만든다.
+const XLSX_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const Xlsx=(()=>{
+ const enc=new TextEncoder();
+ const table=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;table[n]=c>>>0;}
+ const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=table[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+ function zip(files){
+  const parts=[],central=[];let offset=0;
+  for(const f of files){
+   const name=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data),size=data.length;
+   const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,size,true);h.setUint32(22,size,true);h.setUint16(26,name.length,true);
+   parts.push(new Uint8Array(h.buffer),name,data);
+   const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,size,true);c.setUint32(24,size,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);
+   central.push(new Uint8Array(c.buffer),name);offset+=30+name.length+size;
+  }
+  const cdSize=central.reduce((s,p)=>s+p.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdSize,true);e.setUint32(16,offset,true);
+  const all=[...parts,...central,new Uint8Array(e.buffer)],out=new Uint8Array(all.reduce((s,p)=>s+p.length,0));let o=0;for(const p of all){out.set(p,o);o+=p.length;}return out;
+ }
+ const esc=v=>String(v).slice(0,32767).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+ const colName=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s;};
+ const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',XML='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+ function sheet({rows,widths,money=[],boldLast=false}){
+  const cols=widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('');
+  const body=rows.map((r,ri)=>{const header=ri===0||(boldLast&&ri===rows.length-1);return `<row r="${ri+1}">${r.map((v,ci)=>{const ref=colName(ci)+(ri+1);if(v===''||v==null)return '';if(typeof v==='number')return `<c r="${ref}" s="${money.includes(ci)?(header?4:2):(header?3:0)}"><v>${v}</v></c>`;return `<c r="${ref}" t="inlineStr" s="${header?1:0}"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;}).join('')}</row>`;}).join('');
+  return `${XML}<worksheet xmlns="${NS}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${body}</sheetData></worksheet>`;
+ }
+ const styles=`${XML}<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/><family val="2"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/><family val="2"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEFE6FA"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="3" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ function build(sheets){
+  const n=sheets.length,R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PR='http://schemas.openxmlformats.org/package/2006/relationships',CT='application/vnd.openxmlformats-officedocument.spreadsheetml';
+  return zip([
+   {name:'[Content_Types].xml',text:`${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}.sheet.main+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="${CT}.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="${CT}.styles+xml"/></Types>`},
+   {name:'_rels/.rels',text:`${XML}<Relationships xmlns="${PR}"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+   {name:'xl/workbook.xml',text:`${XML}<workbook xmlns="${NS}" xmlns:r="${R}"><bookViews><workbookView/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${esc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`},
+   {name:'xl/_rels/workbook.xml.rels',text:`${XML}<Relationships xmlns="${PR}">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${n+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`},
+   {name:'xl/styles.xml',text:styles},
+   ...sheets.map((s,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,text:sheet(s)}))
+  ]);
+ }
+ return {build};
+})();
+function workbookFor(list){
+ syncCurrent();
+ const gs=[...list].sort((a,b)=>a.date.localeCompare(b.date)||a.createdAt.localeCompare(b.createdAt));
+ const summary=[['모임','날짜','상태','정산 완료일','인원','지출 건수','총 지출(원)','남은 송금 건수']],detail=[['모임','날짜','내용','금액(원)','결제한 사람','참여 인원','참여자']],transfers=[['모임','상태','보내는 사람','받는 사람','금액(원)']],people=[['모임','이름','결제(원)','부담(원)','받을 돈(+)/보낼 돈(-)(원)']];
+ let count=0,sum=0;
+ for(const g of gs){
+  const done=g.status==='done',calc=calculateFor(g.friends,g.expenses),total=groupTotal(g);count+=g.expenses.length;sum+=total;
+  summary.push([g.name,g.date,done?'정산 완료':'진행 중',g.settledAt||'',g.friends.length,g.expenses.length,total,done?0:calc.transfers.length]);
+  for(const e of [...g.expenses].sort((a,b)=>a.date.localeCompare(b.date)))detail.push([g.name,e.date,e.desc,e.amount,e.payer,e.participants.length,e.participants.join(', ')]);
+  for(const t of calc.transfers)transfers.push([g.name,done?'정산 완료':'진행 중',t.from,t.to,t.amount]);
+  for(const [f,t] of calc.totals)people.push([g.name,f,t.paid,t.consumed,t.paid-t.consumed]);
+ }
+ if(gs.length>1)summary.push(['합계','','','','',count,sum,'']);
+ return Xlsx.build([
+  {name:'모임 요약',rows:summary,widths:[24,12,10,12,7,10,14,14],money:[6],boldLast:gs.length>1},
+  {name:'지출 내역',rows:detail,widths:[20,12,28,13,13,10,40],money:[3]},
+  {name:'송금 안내',rows:transfers,widths:[20,10,14,14,13],money:[4]},
+  {name:'개인별 정산',rows:people,widths:[20,14,13,13,22],money:[2,3,4]}
+ ]);
+}
+const safeFileName=s=>s.replace(/[\\/:*?"<>|\u0000-\u001F]/g,'_').trim().slice(0,40)||'모임';
+function exportAll(){if(!groups.length){showToast('내보낼 모임이 없어요.');return;}download(`모임정산_전체_${today()}.xlsx`,workbookFor(groups),XLSX_MIME);}
+function exportCurrent(){closeMenu();if(!current)return;download(`모임정산_${safeFileName(current.name)}_${today()}.xlsx`,workbookFor([current]),XLSX_MIME);}
+
+// ---------- 정산 안내 ----------
+function settlementText(){const {transfers}=calculate();return [`모임 정산 · ${current?.name||''}`,`전체 지출: ${won(expenses.reduce((s,e)=>s+e.amount,0))}`,...(transfers.length?transfers.map(t=>`${t.from} → ${t.to}: ${won(t.amount)}`):['서로 보낼 금액이 없어요.']),'※ 송금 안내이며 실제 송금 여부는 별도 확인해주세요.'].join('\n');}
 async function shareSettlements(){const text=settlementText();try{if(nativeApp())await window.Capacitor.Plugins.Share.share({title:'모임 정산',text,dialogTitle:'정산 안내 보내기'});else await navigator.share({title:'모임 정산',text});}catch(err){if(!/cancel|abort/i.test(String(err?.name||'')+String(err?.message||err)))showToast('공유하지 못했어요. 복사 버튼을 이용해주세요.');}}
 async function copySettlements(){const text=settlementText();try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(text);showToast('정산 안내를 복사했어요.');}catch{const area=node('textarea');area.value=text;area.style.cssText='position:fixed;top:0;left:0;opacity:0;';document.body.append(area);area.focus();area.select();let ok=false;try{ok=document.execCommand('copy');}catch{}area.remove();$('copyBtn').focus();showToast(ok?'정산 안내를 복사했어요.':'복사가 지원되지 않아요. 화면의 정산 안내를 선택해 복사해주세요.');}}
-async function importData(event){const file=event.target.files[0];event.target.value='';if(!file)return;try{if(file.size>10*1024*1024)throw Error('10MB 이하의 백업 파일을 선택해주세요.');const parsed=validateData(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));if(!confirm(`친구 ${parsed.friends.length}명, 지출 ${parsed.expenses.length}건을 불러올까요?\n현재 데이터가 교체됩니다. 필요한 내용은 먼저 백업해주세요.`))return;friends=parsed.friends;expenses=parsed.expenses;storageBlocked=false;resetForm();renderFriends(friends);saveData();renderOverview();showToast(parsed.recovered?'불러오기를 마쳤어요. 내역에 남은 친구도 복구했어요.':'백업 데이터를 불러왔어요.');}catch(error){showToast(error instanceof SyntaxError?'올바른 JSON 백업 파일이 아니에요.':error.message);}}
-function resetApp(){if(!confirm(`친구 ${friends.length}명과 지출 ${expenses.length}건, 작성 중인 입력 내용을 모두 초기화할까요?\n이 기기의 정산 데이터가 삭제되며 되돌릴 수 없습니다. 필요한 내용은 먼저 백업해주세요.`))return;friends=[];expenses=[];storageBlocked=false;$('friendForm').reset();$('expenseForm').reset();resetForm();$('expDate').value=today();renderFriends([]);saveData();renderOverview();switchTab('record');window.scrollTo({top:0,behavior:'instant'});showToast('친구와 지출, 입력 내용을 모두 초기화했어요.');}
+
+// ---------- 백업·초기화 ----------
+async function importData(event){
+ const file=event.target.files[0];event.target.value='';if(!file)return;
+ try{
+  if(file.size>10*1024*1024)throw Error('10MB 이하의 백업 파일을 선택해주세요.');
+  const parsed=validateBackup(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+  if(parsed.kind==='v3'){const n=parsed.groups.reduce((s,g)=>s+g.expenses.length,0);if(!confirm(`모임 ${parsed.groups.length}개, 지출 ${n}건을 불러올까요?\n현재 모든 모임이 교체됩니다. 필요한 내용은 먼저 백업해주세요.`))return;current=null;friends=[];expenses=[];groups=parsed.groups;}
+  else{const g=parsed.groups[0];if(groups.length>=1000)throw Error('모임은 1,000개까지 만들 수 있어요.');if(!confirm(`이전 형식의 백업이에요.\n친구 ${g.friends.length}명, 지출 ${g.expenses.length}건을 새 모임 ‘가져온 모임’으로 추가할까요?`))return;syncCurrent();current=null;friends=[];expenses=[];groups.push(g);}
+  storageBlocked=false;saveData();goHome();showToast(parsed.recovered?'불러오기를 마쳤어요. 내역에 남은 친구도 복구했어요.':'백업 데이터를 불러왔어요.');
+ }catch(error){showToast(error instanceof SyntaxError?'올바른 JSON 백업 파일이 아니에요.':error.message);}
+}
+function resetApp(){
+ const n=groups.reduce((s,g)=>s+g.expenses.length,0);
+ if(!confirm(`모임 ${groups.length}개와 지출 ${n}건을 모두 삭제할까요?\n이 기기의 정산 데이터가 삭제되며 되돌릴 수 없습니다. 필요한 내용은 먼저 백업해주세요.`))return;
+ current=null;friends=[];expenses=[];groups=[];editingId=null;storageBlocked=false;$('friendForm').reset();$('expenseForm').reset();$('groupForm').reset();$('groupDateInput').value=today();saveData();goHome();showToast('모든 모임을 초기화했어요.');
+}
+
+// ---------- 이벤트 연결 ----------
+$('groupForm').addEventListener('submit',createGroup);$('goNewGroup').addEventListener('click',()=>{$('newGroupCard').scrollIntoView({block:'start'});$('groupNameInput').focus({preventScroll:true});});$('backHome').addEventListener('click',goHome);$('allXlsxBtn').addEventListener('click',exportAll);
+$('renameBtn').addEventListener('click',openRename);$('renameForm').addEventListener('submit',saveRename);$('renameCancel').addEventListener('click',closeRename);
+$('toggleDoneBtn').addEventListener('click',toggleDone);$('markDoneBtn').addEventListener('click',toggleDone);$('reopenBtn').addEventListener('click',toggleDone);
+$('groupXlsxBtn').addEventListener('click',exportCurrent);$('xlsxBtn').addEventListener('click',exportCurrent);$('deleteGroupBtn').addEventListener('click',deleteGroup);
+document.addEventListener('click',event=>{const menu=$('groupMenu');if(menu.open&&!menu.contains(event.target))menu.open=false;});
 $('friendForm').addEventListener('submit',addFriend);$('expenseForm').addEventListener('submit',addExpense);$('expAmount').addEventListener('input',renderPreview);$('expAmount').addEventListener('blur',()=>{const v=amountValue();if(Number.isSafeInteger(v)&&v>0)$('expAmount').value=v.toLocaleString('ko-KR');});
 errorFields.forEach(id=>$(id).addEventListener(id==='participantsList'?'change':'input',()=>clearError(id)));$('expPayer').addEventListener('change',()=>clearError('expPayer'));
 $('goFriends').addEventListener('click',()=>{$('friendsCard').scrollIntoView({block:'start'});$('newFriendName').focus({preventScroll:true});});$('cancelBtn').addEventListener('click',()=>{resetForm();showToast('수정을 취소했어요.');});
 $('selectAll').addEventListener('click',()=>{document.querySelectorAll('.part-check').forEach(c=>c.checked=true);clearError('participantsList');renderPreview();});$('clearAll').addEventListener('click',()=>{document.querySelectorAll('.part-check').forEach(c=>c.checked=false);renderPreview();});
-document.querySelectorAll('[data-tab]').forEach(button=>{button.addEventListener('click',()=>switchTab(button.dataset.tab));button.addEventListener('keydown',event=>{const tabs=[...document.querySelectorAll('[data-tab]')],index=tabs.indexOf(button);let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();switchTab(tabs[next].dataset.tab,true);}});});
+document.querySelectorAll('[data-tab]').forEach(button=>{button.addEventListener('click',()=>switchTab(button.dataset.tab));button.addEventListener('keydown',event=>{const tabs=visibleTabs(),index=tabs.indexOf(button);let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();switchTab(tabs[next].dataset.tab,true);}});});
 document.querySelectorAll('[data-go-record]').forEach(button=>button.addEventListener('click',()=>switchTab('record',true)));
-$('csvBtn').addEventListener('click',downloadCSV);$('copyBtn').addEventListener('click',copySettlements);$('shareBtn').addEventListener('click',shareSettlements);$('shareBtn').hidden=!(nativeApp()||typeof navigator.share==='function');$('backupBtn').addEventListener('click',()=>download(`정산백업_${today()}.json`,JSON.stringify(snapshot(),null,2),'application/json;charset=utf-8;'));$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',importData);$('resetBtn').addEventListener('click',resetApp);$('undoBtn').addEventListener('click',()=>{const action=undoAction;undoAction=null;if(action)action();});
-if(nativeApp()&&window.Capacitor.Plugins.App){const App=window.Capacitor.Plugins.App;App.addListener('backButton',()=>{const open=document.querySelector('.data-tools[open]');if(editingId!==null){resetForm();showToast('수정을 취소했어요.');}else if($('panel-record').hidden)switchTab('record',true);else if(open)open.open=false;else App.exitApp();});}
-loadData();$('expDate').value=today();renderFriends(friends);renderOverview();
+$('copyBtn').addEventListener('click',copySettlements);$('shareBtn').addEventListener('click',shareSettlements);$('shareBtn').hidden=!(nativeApp()||typeof navigator.share==='function');
+$('backupBtn').addEventListener('click',()=>download(`정산백업_${today()}.json`,JSON.stringify(snapshot(),null,2),'application/json;charset=utf-8;'));$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',importData);$('resetBtn').addEventListener('click',resetApp);
+$('undoBtn').addEventListener('click',()=>{const action=undoAction;undoAction=null;if(action)action();});
+// Android 뒤로가기: 열린 메뉴 닫기 → 이름 바꾸기 취소 → 수정 취소 → 모임 목록 → 앱 종료
+if(nativeApp()&&window.Capacitor.Plugins.App){const App=window.Capacitor.Plugins.App;App.addListener('backButton',()=>{const open=[...document.querySelectorAll('details[open]')];if(open.length){open.forEach(d=>d.open=false);return;}if(current&&!$('renameForm').hidden){closeRename();return;}if(current&&editingId!==null){resetForm();showToast('수정을 취소했어요.');return;}if(current){goHome();return;}App.exitApp();});}
+loadData();$('groupDateInput').value=today();$('expDate').value=today();
+{const id=history.state?.g||(location.hash.match(/^#g=(.+)$/)?.[1]&&decodeURIComponent(location.hash.slice(3)));if(id&&groups.some(g=>g.id===id)){pushedGroup=!!history.state?.g;openGroup(id,{push:false});}else{if(location.hash)history.replaceState(null,'',baseUrl());showHome();}}
 </script>
 </body>
 </html>
